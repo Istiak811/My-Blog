@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}All Post {% endblock %}
+{% comment %} {% extends "base.html" %} 
+
+ 
+
+{% block content %}
+<ul class="list-group">
+  {% for post in posts %}
+  <li class="list-group-item">
+    <h1><a href="{% url "post_details" post.id %}">{{post.title}}</a></h1>
+    <small>By {{post.title}} on {{post.created_at}}</small>
+    <p>{{post.content| truncatewords:30}}</p>
+  </li>
+  {% empty %}
+  <li>No Post Available!!!</li>
+  {% endfor %}
+</ul>
+{% endblock %} {% endcomment %}
+
+{% block content %}
+<div class="d-grid gap-2">
+  <button class="btn btn-primary" type="button"><a href="{% url "post_create" %}" class="nav-link">Create Post</a></button>
+</div>
+<div class="card">
+    <div class="card-body">
+        {% if posts %}
+            {% for post in posts %}
+            <article class="mb-4">
+                <h2><a href="{% url "post_details" post.id %}" class="nav-link">{{ post.title }}</a></h2>
+                <p>{{ post.content|truncatechars:30 }}</p>
+                <small class="text-muted">
+                    Posted on {{ post.created_at|date:"F j, Y" }} By {{post.author}}
+                </small>
+            </article>
+            {% if not forloop.last %}<hr>{% endif %}
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                No posts available yet.
+                {% if user.is_authenticated %}
+                    <a href="{% url 'post_create' %}" class="alert-link">Create your first post</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
